@@ -1,0 +1,91 @@
+# ==========================================
+# 🎉 HAPPY BIRTHDAY RUDRA 🎉
+# Colorful + Funny + Celebration Beeps
+# ==========================================
+
+import time
+import os
+import sys
+
+# ANSI COLORS
+RED = "\033[91m"
+GREEN = "\033[92m"
+YELLOW = "\033[93m"
+BLUE = "\033[94m"
+MAGENTA = "\033[95m"
+CYAN = "\033[96m"
+WHITE = "\033[97m"
+RESET = "\033[0m"
+BOLD = "\033[1m"
+
+def clear():
+    os.system("cls" if os.name == "nt" else "clear")
+
+def beep(times=1, delay=0.15):
+    for _ in range(times):
+        print("\a", end="", flush=True)
+        time.sleep(delay)
+
+def header():
+    print(f"""{BOLD}{MAGENTA}
+╔════════════════════════════════════════════╗
+║                                            ║
+║     🎂  H A P P Y   B I R T H D A Y  🎂     ║
+║              💥  R U D R A  💥              ║
+║                                            ║
+╚════════════════════════════════════════════╝
+{RESET}""")
+
+def typing(text, delay=0.04):
+    for ch in text:
+        print(ch, end="", flush=True)
+        time.sleep(delay)
+    print()
+
+def thanks_trick():
+    print(f"\n{CYAN}🙏 Thanks bol raha hai?{RESET}")
+    time.sleep(0.5)
+    typing(f"{YELLOW}😏 Option sharma gaya... idhar-udhar bhag raha hai 😂{RESET}", 0.03)
+    beep(2)
+    time.sleep(0.6)
+
+def party_popup():
+    clear()
+    header()
+    beep(5, 0.12)
+
+    print(f"{BOLD}{GREEN}\n🎉🎉🎉 PARTY CONFIRMED 🎉🎉🎉{RESET}\n")
+    typing(f"{YELLOW}😂 Mujhe pata tha tu party dega bhai 😂{RESET}", 0.05)
+    typing(f"{CYAN}🍰 Cake + 🎶 Music + 🔥 Full Masti Mode ON!{RESET}", 0.04)
+
+    print(f"\n{BOLD}{BLUE}🥳 Enjoy your special day, RUDRA! 🥳{RESET}\n")
+
+attempts = 0
+
+while True:
+    clear()
+    header()
+
+    if attempts < 3:
+        print(f"{BOLD}{WHITE}Choose an option:{RESET}\n")
+        print(f"{GREEN}1️⃣  🎉 Party Dega{RESET}")
+        print(f"{CYAN}2️⃣  🙏 Thanks{RESET}")
+    else:
+        print(f"{BOLD}{WHITE}Choose an option (options hil gaye 😜):{RESET}\n")
+        print(f"{CYAN}1️⃣  🙏 Thanks{RESET}")
+        print(f"{GREEN}2️⃣  🎉 Party Dega{RESET}")
+
+    choice = input(f"\n{YELLOW}Enter your choice (1 or 2): {RESET}")
+
+    if choice in ["1", "2"] and attempts < 3:
+        thanks_trick()
+        attempts += 1
+        time.sleep(0.6)
+
+    elif attempts >= 3:
+        party_popup()
+        break
+
+    else:
+        print(f"{RED}❌ Galat choice bhai!{RESET}")
+        time.sleep(1)
